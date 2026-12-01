@@ -66,6 +66,13 @@ public:
         return heap[0];
     }
 
+    void imprimir() {
+        for (size_t i = 0; i < heap.size(); i++) {
+            cout << heap[i] << " ";
+        }
+        cout << endl;
+    }
+
     bool vazia() {
         return heap.empty();
     }
@@ -73,9 +80,26 @@ public:
 
 int main() {
     MinHeap mh;
+
+    cout << "Inserindo valores: 15, 10, 20, 8, 25, 5" << endl;
     mh.inserir(15);
     mh.inserir(10);
-    mh.removerMin();
+    mh.inserir(20);
+    mh.inserir(8);
+    mh.inserir(25);
+    mh.inserir(5);
+
+    cout << "Estado atual da Min Heap (array): ";
+    mh.imprimir();
+
+    cout << "Menor elemento (topo): " << mh.obterMin() << endl;
+
+    cout << "\nRemovendo elementos em ordem crescente:" << endl;
+    while (!mh.vazia()) {
+        cout << mh.removerMin() << " ";
+    }
+    cout << endl;
+
     return 0;
 }
 
